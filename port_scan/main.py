@@ -40,6 +40,7 @@ print(f"Scanning {target}...\n------------------------------")
 
 open_ports = []
 
+# esecuzione in threads
 with ThreadPoolExecutor(max_workers=WORKERS) as executor: 
     futures = [executor.submit(scan_port,target,port) for port in range(0,65535)]
 
